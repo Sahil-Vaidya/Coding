@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+label {
+    margin-bottom: 5px;
+}
+
+input {
+    margin-bottom: 10px;
+    padding: 5px;
+}
+
+button {
+    padding: 8px;
+    background-color: #4caf50;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Healthcare Management System</h1>
+
+    <h2>Patient Information</h2>
+    <form action="patient_info.php" method="post">
+        <label for="patientID">Patient ID:</label>
+        <input type="text" name="patientID" required>
+        <button type="submit">Get Information</button>
+
+        <h2>Appointment Scheduling</h2>
+    <form action="schedule_appointment.php" method="post">
+        <label for="patientID">Patient ID:</label>
+        <input type="text" name="patientID" required>
+        
+        <label for="appointmentDate">Appointment Date:</label>
+        <input type="datetime-local" name="appointmentDate" required>
+
+        <label for="doctorName">Doctor Name:</label>
+        <input type="text" name="doctorName" required>
+
+        <label for="specialization">Specialization:</label>
+        <input type="text" name="specialization" required>
+
+        <button type="submit">Schedule Appointment</button>
+    </form>
+
+    <h2>Billing</h2>
+    <form action="billing.php" method="post">
+        <label for="patientID">Patient ID:</label>
+        <input type="text" name="patientID" required>
+
+        <label for="appointmentID">Appointment ID:</label>
+        <input type="text" name="appointmentID" required>
+
+        <label for="totalAmount">Total Amount:</label>
+        <input type="text" name="totalAmount" required>
+
+        <label for="paymentStatus">Payment Status:</label>
+        <input type="text" name="paymentStatus" required>
+
+        <label for="paymentDate">Payment Date:</label>
+        <input type="date" name="paymentDate" required>
+
+        <button type="submit">Submit Billing Information</button>
+    </form>
+
+    <?php
+    include_once "database_connection.php";
+    CREATE DATABASE HealthcareManagementSystem;
+    USE HealthcareManagementSystem;
+    
+    CREATE TABLE Patients (
+        PatientID INT PRIMARY KEY,
+        FirstName VARCHAR(50),
+        LastName VARCHAR(50),
+        DateOfBirth DATE,
+        Gender VARCHAR(10),
+        PhoneNumber VARCHAR(15),
+        Email VARCHAR(100),
+        Address VARCHAR(255)
+    );
+    
+    CREATE TABLE Appointments (
+        AppointmentID INT PRIMARY KEY,
+        PatientID INT,
+        AppointmentDate DATETIME,
+        DoctorName VARCHAR(100),
+        Specialization VARCHAR(100),
+        PRIMARY KEY (AppointmentID),
+        FOREIGN KEY (PatientID) REFERENCES Patients(PatientID)
+    );
+    
+    
+    CREATE TABLE MedicalHistory (
+        HistoryID INT PRIMARY KEY,
+        PatientID INT,
+        Diagnosis VARCHAR(255),
+        Prescription VARCHAR(255),
+        TestResults VARCHAR(255),
+        DateRecorded DATE,
+        PRIMARY KEY (HistoryID),
+        FOREIGN KEY (PatientID) REFERENCES Patients(PatientID)
+    );
+    
+    
+    CREATE TABLE BillingInformation (
+        BillID INT PRIMARY KEY,
+        PatientID INT,
+        AppointmentID INT,
+        TotalAmount DECIMAL(10, 2),
+        PaymentStatus VARCHAR(20),
+        PaymentDate DATE,
+        PRIMARY KEY (BillID),
+        FOREIGN KEY (PatientID) REFERENCES Patients(PatientID),
+        FOREIGN KEY (AppointmentID) REFERENCES Appointments(AppointmentID)
+    );
+    
+    
+    $conn->close();
+    ?>
+    
+</body>
+</html>
